@@ -1,0 +1,197 @@
+/* Built around one object: the Indian bank passbook. Navy cover, marigold binding line, green-banded pages. */
+:root {
+  --ink: #1c2747;
+  --ink-soft: #55607d;
+  --cover: #20366f;
+  --cover-deep: #182a59;
+  --marigold: #e0a526;
+  --desk: #e6eaf0;
+  --paper: #ffffff;
+  --band: #ebf4ee;
+  --rule: #c9d6d0;
+  --deposit: #17653f;
+  --withdrawal: #a3271d;
+  --display: 'Khand', 'Arial Narrow', sans-serif;
+  color: var(--ink);
+  background: var(--desk);
+  font-family: 'Hind', system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body { margin: 0; }
+h1, h2, p, dl, dd { margin: 0; }
+h1, h2, .brand, .balance { font-family: var(--display); font-weight: 600; line-height: 1.1; }
+h1 { font-size: 2.125rem; }
+h2 { font-size: 1.5rem; }
+a { color: var(--cover); }
+small { display: block; color: var(--ink-soft); font-size: 0.875rem; }
+
+:focus-visible { outline: 3px solid var(--marigold); outline-offset: 2px; }
+
+/* Controls */
+button,
+.button {
+  display: inline-block;
+  padding: 0.6rem 1.25rem 0.5rem;
+  border: 2px solid var(--cover);
+  border-radius: 4px;
+  background: var(--cover);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+button:hover:not(:disabled), .button:hover { background: var(--cover-deep); }
+button:disabled { opacity: 0.5; cursor: default; }
+button.secondary { background: transparent; color: var(--cover); }
+button.secondary:hover:not(:disabled) { background: var(--band); }
+button.plain {
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--cover);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.button.marigold { border-color: var(--marigold); background: var(--marigold); color: var(--ink); }
+.button.marigold:hover { background: #edb842; }
+
+input, select {
+  padding: 0.55rem 0.7rem 0.45rem;
+  border: 1px solid #8893aa;
+  border-radius: 4px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+input[aria-invalid='true'] { border-color: var(--withdrawal); }
+
+.field { display: grid; gap: 0.25rem; }
+.field label { font-weight: 600; }
+.field input { width: 100%; }
+.field-error { color: var(--withdrawal); }
+.hint { color: var(--ink-soft); font-size: 0.9375rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.notice { padding: 0.7rem 1rem 0.6rem; border-left: 4px solid; background: var(--paper); }
+.notice.good { border-color: var(--deposit); background: var(--band); }
+.notice.bad { border-color: var(--withdrawal); background: #fbeeec; }
+.loading, .empty { padding: 3rem 1.5rem; color: var(--ink-soft); text-align: center; }
+
+/* Top bar */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 2rem;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+}
+.brand { font-size: 1.625rem; }
+.topbar nav { display: flex; gap: 1.5rem; }
+.topbar nav a { padding: 0.25rem 0; border-bottom: 3px solid transparent; color: var(--ink); text-decoration: none; }
+.topbar nav a:hover { border-color: #8893aa; }
+.topbar nav a.active { border-color: var(--marigold); font-weight: 600; }
+.who { display: flex; gap: 1rem; align-items: center; margin-left: auto; }
+main { max-width: 76rem; margin: 0 auto; padding: 0 1.5rem 3rem; }
+
+/* The passbook: cover on the left, ruled page on the right, stitched together at the fold */
+.passbook { display: grid; grid-template-columns: 19rem minmax(0, 1fr); box-shadow: 0 14px 34px -18px rgb(24 42 89 / 55%); }
+.cover {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 2rem 1.75rem;
+  border-right: 6px solid var(--marigold);
+  border-radius: 14px 0 0 14px;
+  background: var(--cover);
+  color: #fff;
+}
+.cover .balance { margin-top: 2.5rem; font-size: 2.875rem; overflow-wrap: anywhere; }
+.cover-note { color: #cdd7f0; }
+.cover dl { display: grid; gap: 0.1rem; margin: 2.25rem 0; }
+.cover dt { color: #cdd7f0; font-size: 0.9375rem; }
+.cover dd { margin-bottom: 0.75rem; font-weight: 600; }
+.cover .button { margin-top: auto; }
+.cover .notice { color: var(--ink); }
+.frozen { margin-top: 1rem; padding: 0.6rem 0.8rem; background: #fff; color: var(--withdrawal); font-weight: 600; }
+.leaf { min-height: 34rem; padding: 1.5rem 0; border-radius: 0 14px 14px 0; background: var(--paper); }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; padding: 0 1.5rem 1.25rem; }
+.filters label, .sheet-head label { display: flex; align-items: center; gap: 0.5rem; }
+
+.ledger { width: 100%; border-collapse: collapse; }
+.ledger th, .ledger td { padding: 0.7rem 0.75rem 0.55rem; text-align: left; vertical-align: top; }
+.ledger th { border-bottom: 2px solid var(--ink); font-weight: 600; white-space: nowrap; }
+.ledger th:first-child, .ledger td:first-child { padding-left: 1.5rem; }
+.ledger th:last-child, .ledger td:last-child { padding-right: 1.5rem; }
+.ledger tbody tr:nth-child(odd) { background: var(--band); }
+.ledger .number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ledger td.number { border-left: 1px solid var(--rule); }
+.ledger .date { white-space: nowrap; }
+.particulars { overflow-wrap: anywhere; }
+.withdrawal { color: var(--withdrawal); }
+.deposit { color: var(--deposit); }
+.reversed { color: var(--withdrawal); font-weight: 600; }
+.pager { display: flex; justify-content: center; align-items: center; gap: 1.25rem; padding: 1.25rem 1.5rem 0; }
+
+/* Paying-in slip: one narrow form */
+.slip { display: grid; gap: 1.25rem; max-width: 32rem; padding: 2rem; border-top: 6px solid var(--marigold); background: var(--paper); }
+.slip dl { display: grid; gap: 0.1rem; }
+.slip dt { color: var(--ink-soft); }
+.slip dd { margin-bottom: 0.6rem; font-weight: 600; overflow-wrap: anywhere; }
+
+/* Staff pages */
+.sheet { display: grid; gap: 1.25rem; padding: 1.75rem 0; background: var(--paper); }
+.sheet > :not(.scroll, .pager) { margin-inline: 1.5rem; }
+.sheet-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+.sheet-head input { width: min(20rem, 100%); }
+.scroll { overflow-x: auto; }
+.wide { min-width: 44rem; }
+.row-actions { white-space: nowrap; }
+.row-actions button + button { margin-left: 1rem; }
+.panel { display: grid; gap: 1rem; padding: 1.25rem; border: 2px solid var(--cover); }
+.panel-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+
+/* Sign in: the closed passbook beside its first page */
+.auth { display: grid; grid-template-columns: 1fr 1.1fr; align-content: center; max-width: 58rem; min-height: 100vh; padding-block: 2rem; }
+.auth-cover { display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; padding: 2.25rem; border-right: 6px solid var(--marigold); border-radius: 14px 0 0 14px; background: var(--cover); color: #fff; }
+.auth-cover .brand { font-size: 3rem; }
+.auth-line { max-width: 28ch; }
+.auth-page { display: grid; gap: 1.5rem; padding: 2.25rem; border-radius: 0 14px 14px 0; background: var(--paper); }
+.auth-page form { display: grid; gap: 1.25rem; }
+
+@media (max-width: 52rem) {
+  .passbook, .auth { grid-template-columns: minmax(0, 1fr); }
+  .auth { align-content: start; }
+  .cover, .auth-cover { border-right: 0; border-bottom: 6px solid var(--marigold); border-radius: 14px 14px 0 0; }
+  .leaf, .auth-page { min-height: 0; border-radius: 0 0 14px 14px; }
+  .cover .balance { margin-top: 1rem; }
+  .cover dl { margin: 1.25rem 0; }
+  .auth-cover { gap: 0.75rem; padding: 1.5rem; }
+}
+
+/* On a phone each statement line becomes two rows instead of a table that scrolls sideways. */
+@media (max-width: 40rem) {
+  main { padding-inline: 0.75rem; }
+  .topbar { padding-inline: 1rem; }
+  .who { width: 100%; justify-content: space-between; margin-left: 0; }
+  .ledger:not(.wide) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ledger:not(.wide) tr { display: grid; grid-template-columns: 1fr auto; padding: 0.6rem 1rem; }
+  .ledger:not(.wide) td { padding: 0; border: 0; }
+  .ledger:not(.wide) .particulars { grid-area: 1 / 1; }
+  .ledger:not(.wide) .date { grid-area: 2 / 1; color: var(--ink-soft); font-size: 0.875rem; }
+  .ledger:not(.wide) .date small { display: inline; margin-left: 0.4rem; }
+  .ledger:not(.wide) .withdrawal, .ledger:not(.wide) .deposit { grid-area: 1 / 2; font-weight: 600; }
+  .ledger:not(.wide) .withdrawal:not(:empty)::before { content: '−'; }
+  .ledger:not(.wide) .deposit:not(:empty)::before { content: '+'; }
+  .ledger:not(.wide) [data-label='Balance'] { grid-area: 2 / 2; color: var(--ink-soft); font-size: 0.875rem; }
+  .ledger:not(.wide) [data-label='Balance']::before { content: 'Balance '; }
+}

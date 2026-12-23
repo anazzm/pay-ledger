@@ -1,0 +1,36 @@
+# Run by hand from the Actions tab before deploying to TiDB Cloud. It runs the same integration tests, including
+# the concurrency ones, against a real TiDB instead of MySQL.
+name: TiDB compatibility
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Integration tests on TiDB
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+      - name: Start TiDB
+        run: |
+          docker run -d --name tidb -p 4000:4000 pingcap/tidb:v8.5.4
+          for attempt in $(seq 60); do
+            mysql -h 127.0.0.1 -P 4000 -u root -e 'SELECT 1' >/dev/null 2>&1 && break
+            sleep 1
+          done
+          mysql -h 127.0.0.1 -P 4000 -u root -e "SELECT VERSION(); CREATE DATABASE pay_ledger_test;"
+      - name: Integration tests
+        env:
+          TEST_DB_URL: jdbc:mysql://127.0.0.1:4000/pay_ledger_test?connectionTimeZone=UTC
+          TEST_DB_USERNAME: root
+          TEST_DB_PASSWORD: ''
+        run: ./mvnw -B -ntp verify

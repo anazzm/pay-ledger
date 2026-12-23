@@ -1,0 +1,25 @@
+# Render Blueprint: describes the free web service. Values marked "sync: false" are asked for in the dashboard.
+services:
+  - type: web
+    name: pay-ledger
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /actuator/health/liveness
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: demo
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_POOL_SIZE
+        value: 5
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DEMO_USER_PASSWORD
+        sync: false
+      - key: DEMO_STAFF_PASSWORD
+        sync: false

@@ -1,0 +1,29 @@
+{
+  "name": "pay-ledger-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "oxlint --deny-warnings src",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/hind": "^5.0.0",
+    "@fontsource/khand": "^5.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@vitejs/plugin-react": "^6.4.0",
+    "jsdom": "^31.3.0",
+    "oxlint": "^1.99.0",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,18 @@
+# Local development only. These values are public and must never be used on a server.
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/pay_ledger?connectionTimeZone=UTC}
+    username: ${DB_USERNAME:payledger}
+    password: ${DB_PASSWORD:payledger_local}
+
+app:
+  security:
+    jwt-secret: ${JWT_SECRET:local-development-only-secret-change-me-0123456789}
+    secure-cookies: false
+  demo:
+    user-password: ${DEMO_USER_PASSWORD:Demo@12345}
+    staff-password: ${DEMO_STAFF_PASSWORD:Staff@12345}
+
+logging:
+  file:
+    name: logs/pay-ledger.log

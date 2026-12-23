@@ -1,0 +1,25 @@
+# Build output
+target/
+frontend/dist/
+frontend/node_modules/
+frontend/coverage/
+
+# Logs
+logs/
+*.log
+
+# Secrets and machine-specific config
+.env
+.env.*
+
+# IDEs and OS files
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+bin/
+.DS_Store
+Thumbs.db

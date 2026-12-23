@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:mysql://localhost:3306/pay_ledger_test?connectionTimeZone=UTC}
+    username: ${TEST_DB_USERNAME:payledger}
+    password: ${TEST_DB_PASSWORD:payledger_local}
+    hikari:
+      maximum-pool-size: 20
+  flyway:
+    clean-disabled: false
+
+app:
+  security:
+    jwt-secret: test-only-secret-0123456789-0123456789-0123456789
+    secure-cookies: false
