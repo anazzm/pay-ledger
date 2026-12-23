@@ -10,6 +10,8 @@ interface RefreshTokenRepository extends JpaRepository<RefreshToken, Long> {
 
     Optional<RefreshToken> findByTokenHash(String tokenHash);
 
+    void deleteByTokenHash(String tokenHash);
+
     /** Atomic: when two requests present the same token, exactly one of them gets a 1 back. */
     @Modifying
     @Query("update RefreshToken t set t.revokedAt = :now where t.id = :id and t.revokedAt is null")

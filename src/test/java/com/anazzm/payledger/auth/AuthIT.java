@@ -110,7 +110,8 @@ class AuthIT extends IntegrationTest {
         mvc.perform(post("/api/v1/auth/logout").cookie(session))
                 .andExpect(status().isNoContent())
                 .andExpect(cookie().maxAge("refresh_token", 0));
-        refresh(session).andExpect(status().isUnauthorized());
+        refresh(session).andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.code").value("REFRESH_TOKEN_INVALID"));
     }
 
     @Test

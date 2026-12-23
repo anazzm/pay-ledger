@@ -71,8 +71,8 @@ public class RefreshTokenService {
 
     @Transactional
     public void revoke(String raw) {
-        tokens.findByTokenHash(Hashing.sha256(raw))
-                .ifPresent(token -> tokens.revoke(token.getId(), Times.now(clock)));
+        // Deleted, not marked as used: a marked token looks like one that was just rotated, which invites a retry.
+        tokens.deleteByTokenHash(Hashing.sha256(raw));
     }
 
     @Transactional
